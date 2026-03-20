@@ -1,6 +1,46 @@
 ╔══════════════════════════════════════════════════╗
-║          KEYBOARD PIANO — FILE GUIDE             ║
+║                  KEYBOARD PIANO                  ║
 ╚══════════════════════════════════════════════════╝
+
+# 🎹 KeySound Studio
+
+> A keyboard-based piano application built using Java Swing that plays real-time sound when keys are pressed.
+
+---
+
+## ✨ Overview
+
+KeySound Studio is a desktop application that transforms your keyboard into a mini piano.  
+Each key is mapped to a sound file, allowing users to play notes instantly with visual feedback.
+
+This project demonstrates modular Java design with UI, controller, and service layers.
+
+---
+
+## 🎯 Features
+
+✅ Play piano sounds using keyboard keys  
+✅ Real-time key press visualization  
+✅ Sound ON / OFF toggle  
+✅ Displays currently playing key  
+✅ Tracks number of keys played  
+✅ Clean and responsive UI  
+
+---
+
+## 🛠️ Tech Stack
+
+- **Java**
+- **Swing (GUI)**
+- **Java Sound API**
+
+---
+
+## 🧱 Project Architecture
+
+This project follows a modular structure:
+
++++++++++++++++++++++++++++++++++++++++++++++++
 
 HOW TO COMPILE & RUN
 ─────────────────────
