@@ -4,7 +4,7 @@
 
 HOW TO COMPILE & RUN
 ─────────────────────
-  javac *.java
+  javac Main.java
   java Main
 
 
@@ -70,5 +70,6 @@ HOW THEY CONNECT
 CHANGE YOUR SOUND PATH
 ───────────────────────
   Open Config.java and change line:
-    public static final String BASE_PATH = "U:\\...";
+    public static final String BASE_PATH = "U:\\key-sound-studio\\sound\\caps\\";
   to wherever your .wav files are.
+  Note :- Keep the back word slush as it is

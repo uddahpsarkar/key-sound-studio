@@ -1,29 +1,13 @@
-import javax.swing.*;
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+void main() {
+    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
+    // to see how IntelliJ IDEA suggests fixing it.
+    IO.println(String.format("Hello and welcome!"));
 
-/**
- * Main.java
- * ──────────────────────────────────────────────
- * Entry point of the Keyboard Piano application.
- * This is the ONLY file with a main() method.
- *
- * Run this to start the app:
- *   javac *.java
- *   java Main
- * ──────────────────────────────────────────────
- */
-public class Main {
-
-    public static void main(String[] args) {
-
-        // Use system look and feel for better native rendering
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {}
-
-        // Always create Swing UI on the Event Dispatch Thread (EDT)
-        SwingUtilities.invokeLater(() -> {
-            MainWindow window = new MainWindow();
-            window.show();
-        });
+    for (int i = 1; i <= 5; i++) {
+        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
+        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
+        IO.println("i = " + i);
     }
 }
