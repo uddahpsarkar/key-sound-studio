@@ -4,11 +4,10 @@ import javax.swing.*;
 
 /**
  * KeyButton.java
- * ──────────────────────────────────────────────
+ *
  * One single key button on the piano keyboard.
  * Draws itself with gradient, glow, and press animation.
  * Each key on screen is one KeyButton object.
- * ──────────────────────────────────────────────
  */
 public class KeyButton extends JPanel {
 
@@ -19,7 +18,6 @@ public class KeyButton extends JPanel {
 
     /**
      * Create a key with the given label.
-     * e.g. new KeyButton("A")
      */
     public KeyButton(String label) {
         this.label = label;

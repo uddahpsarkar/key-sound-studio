@@ -6,13 +6,12 @@ import javax.swing.border.EmptyBorder;
 
 /**
  * KeyboardPanel.java
- * ──────────────────────────────────────────────
+ *
  * Builds and holds the grid of KeyButton objects.
  * One panel = the entire keyboard layout shown on screen.
  *
  * After building, call getKeyMap() to get the
  * map of key string → KeyButton for the KeyHandler.
- * ──────────────────────────────────────────────
  */
 public class KeyboardPanel extends JPanel {
 

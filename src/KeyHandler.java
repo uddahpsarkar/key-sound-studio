@@ -4,21 +4,13 @@ import javax.swing.*;
 
 /**
  * KeyHandler.java
- * ──────────────────────────────────────────────
  * Listens for keyboard key presses and releases.
- * When a key is pressed:
- *   1. Finds the matching KeyButton and animates it
- *   2. Plays the sound via AudioPlayer
- *   3. Updates the UI labels (note, count, status)
- *   4. Updates the recent keys bar
- * ──────────────────────────────────────────────
  */
 public class KeyHandler extends KeyAdapter {
 
-    // References to UI components we need to update
     private final Map<String, KeyButton> keyMap;
     private final UIUpdater uiUpdater;
-    private final boolean[] soundEnabled; // array so lambda can modify it
+    private final boolean[] soundEnabled;
 
     /**
      * @param keyMap      map of key string → KeyButton (from KeyboardPanel)
@@ -38,19 +30,15 @@ public class KeyHandler extends KeyAdapter {
         String key = resolveKey(e.getKeyChar());
         if (key == null) return;
 
-        // Animate the key button
         KeyButton btn = keyMap.get(key);
         if (btn != null) btn.setPressed(true);
 
-        // Play sound in background thread
         if (soundEnabled[0]) {
             AudioPlayer.play(key);
         }
 
-        // Update all UI
-        uiUpdater.onKeyPressed(key);
+         uiUpdater.onKeyPressed(key);
 
-        // Reset note label after delay
         Timer resetTimer = new Timer(Config.NOTE_RESET_MS, ev -> uiUpdater.onKeyReset());
         resetTimer.setRepeats(false);
         resetTimer.start();
@@ -61,7 +49,6 @@ public class KeyHandler extends KeyAdapter {
         String key = resolveKey(e.getKeyChar());
         if (key == null) return;
 
-        // Release the key button animation
         KeyButton btn = keyMap.get(key);
         if (btn != null) btn.setPressed(false);
     }
@@ -97,3 +84,11 @@ public class KeyHandler extends KeyAdapter {
         }
     }
 }
+
+/**
+ * When a key is pressed:
+ *   1. Finds the matching KeyButton and animates it
+ *   2. Plays the sound via AudioPlayer
+ *   3. Updates the UI labels (note, count, status)
+ *   4. Updates the recent keys bar
+ */

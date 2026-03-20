@@ -5,15 +5,10 @@ import javax.swing.border.EmptyBorder;
 
 /**
  * MainWindow.java
- * ──────────────────────────────────────────────
+ *
  * Builds the full JFrame window.
- * Assembles all panels together:
- *   Header  →  title + note label + count + sound toggle
- *   Center  →  KeyboardPanel + recent keys bar
- *   Footer  →  status bar + file path
  *
  * Also wires up the KeyHandler to the frame.
- * ──────────────────────────────────────────────
  */
 public class MainWindow {
 
@@ -26,7 +21,6 @@ public class MainWindow {
     private JLabel soundToggleLabel;
     private JPanel recentPanel;
 
-    // Sound state — array so lambda can modify it
     private final boolean[] soundEnabled = {true};
 
     public MainWindow() {
@@ -39,7 +33,7 @@ public class MainWindow {
         frame.requestFocusInWindow();
     }
 
-    // ── BUILD ────────────────────────────────────────────────────────────────
+    // BUILD
 
     private void buildWindow() {
         frame = new JFrame(Config.WINDOW_TITLE);
@@ -56,9 +50,9 @@ public class MainWindow {
 
         // Build UI updater
         noteLabel   = makeLabel("— waiting —",       Config.GOLD,         14, Font.BOLD);
-        countLabel  = makeLabel("♪ 0 played",         Config.ACCENT,       12, Font.BOLD);
-        statusLabel = makeLabel("🟢  Ready — press any mapped key", Config.TEXT_MUTED, 12, Font.PLAIN);
-        soundToggleLabel = makeLabel("🔊 Sound ON",   Config.GREEN,        12, Font.BOLD);
+        countLabel  = makeLabel(" 0 played",         Config.ACCENT,       12, Font.BOLD);
+        statusLabel = makeLabel(" Ready — press any mapped key", Config.TEXT_MUTED, 12, Font.PLAIN);
+        soundToggleLabel = makeLabel(" Sound ON",   Config.GREEN,        12, Font.BOLD);
 
         recentPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
         recentPanel.setOpaque(false);
@@ -81,7 +75,7 @@ public class MainWindow {
         frame.setLocationRelativeTo(null);
     }
 
-    // ── HEADER ──────────────────────────────────────────────────────────────
+    // EADER
 
     private JPanel buildHeader() {
         JPanel header = new JPanel(new BorderLayout());
@@ -92,7 +86,7 @@ public class MainWindow {
         JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         left.setOpaque(false);
 
-        JLabel icon = new JLabel("🎹");
+        JLabel icon = new JLabel("|l|l|l|l|l|l|l|l|l|l|l|");
         icon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 28));
 
         JPanel textStack = new JPanel(new GridLayout(2, 1, 0, 0));
@@ -145,7 +139,7 @@ public class MainWindow {
         return header;
     }
 
-    // ── CENTER ──────────────────────────────────────────────────────────────
+    // CENTER
 
     private JPanel buildCenter(KeyboardPanel keyboardPanel) {
         JPanel center = new JPanel(new BorderLayout(0, 0));
@@ -171,8 +165,7 @@ public class MainWindow {
         return bar;
     }
 
-    // ── FOOTER ──────────────────────────────────────────────────────────────
-
+    // FOOTER
     private JPanel buildFooter() {
         JPanel footer = new JPanel(new BorderLayout());
         footer.setBackground(Config.BG_PANEL);
@@ -187,7 +180,7 @@ public class MainWindow {
         return footer;
     }
 
-    // ── HELPERS ─────────────────────────────────────────────────────────────
+    // HELPERS
 
     private JLabel makeLabel(String text, Color color, int size, int style) {
         JLabel l = new JLabel(text);
@@ -208,3 +201,10 @@ public class MainWindow {
         soundToggleLabel.repaint();
     }
 }
+/**
+ * Assembles all panels together:
+ *   Header  →  title + note label + count + sound toggle
+ *   Center  →  KeyboardPanel + recent keys bar
+ *   Footer  →  status bar + file path
+ *
+ */

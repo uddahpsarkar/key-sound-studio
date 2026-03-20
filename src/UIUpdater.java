@@ -6,13 +6,12 @@ import javax.swing.border.EmptyBorder;
 
 /**
  * UIUpdater.java
- * ──────────────────────────────────────────────
+ *
  * Handles all live UI updates when a key is pressed:
  *   - Note label (top right — shows current key playing)
  *   - Count label (how many keys played)
  *   - Status bar (bottom — shows file info or errors)
  *   - Recent keys panel (last 10 keys played)
- * ──────────────────────────────────────────────
  */
 public class UIUpdater {
 
@@ -25,8 +24,8 @@ public class UIUpdater {
     private final List<String> recentKeys = new ArrayList<>();
 
     /**
-     * @param noteLabel    label that shows "▶ A playing"
-     * @param countLabel   label that shows "♪ 5 played"
+     * @param noteLabel    label that shows " A playing"
+     * @param countLabel   label that shows " 5 played"
      * @param statusLabel  label at the bottom showing status
      * @param recentPanel  panel showing recent key chips
      */
@@ -47,7 +46,7 @@ public class UIUpdater {
             playCount++;
             noteLabel.setText("▶  " + key + "  playing");
             countLabel.setText("♪ " + playCount + " played");
-            statusLabel.setText("🎵  Playing: " + key + ".wav");
+            statusLabel.setText("\uD83C\uDFB5  Playing: " + key + ".wav");
             updateRecentKeys(key);
         });
     }
@@ -59,7 +58,7 @@ public class UIUpdater {
     public void onKeyReset() {
         SwingUtilities.invokeLater(() -> {
             noteLabel.setText("— waiting —");
-            statusLabel.setText("🟢  Ready — press any mapped key to play a piano sound");
+            statusLabel.setText("  Ready — press any mapped key to play a piano sound");
         });
     }
 
